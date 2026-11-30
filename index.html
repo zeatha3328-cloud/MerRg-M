@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>MER RG VIP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#" data-page="home"><span>MER</span> RG <b>VIP</b></a>
+    <nav class="desktop-nav">
+      <a href="#" class="active" data-page="home">ទំព័រដើម</a>
+      <a href="#" data-page="movies">ភាពយន្ត</a>
+      <a href="#" data-page="series">រឿងភាគ</a>
+      <a href="#" data-page="saved">រឿងដែលបានរក្សាទុក</a>
+      <a href="#" data-page="plans">ទិញ VIP</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn header-home" type="button" data-page="home" aria-label="Home" title="ទំព័រដើម">⌂</button>
+      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="header-admin" type="button" data-page="admin">Admin</button>
+      <div class="language-picker-wrap">
+        <button class="icon-btn language-globe" id="languageToggle" type="button" aria-label="Choose language" aria-expanded="false">🌐</button>
+        <div class="language-menu hidden" id="languageMenu" role="menu">
+          <button type="button" data-language="km">🇰🇭 ភាសាខ្មែរ</button>
+          <button type="button" data-language="en">🇬🇧 English</button>
+          <button type="button" data-language="zh">🇨🇳 中文</button>
+          <button type="button" data-language="ko">🇰🇷 한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-menu profile-drawer" id="mobileMenu" aria-label="Profile and navigation">
+    <div class="drawer-top"><span class="drawer-brand">MER RG <b>VIP</b></span><button id="drawerClose" class="drawer-close" type="button" aria-label="Close">×</button></div>
+    <div id="drawerProfileContent"></div>
+  </aside>
+
+  <section class="search-panel hidden" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="ស្វែងរកឈ្មោះរឿង...">
+    <button id="searchClose">បិទ</button>
+  </section>
+
+  <main id="appMain">
+    <section class="hero" id="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="eyebrow">MER RG VIP ORIGINAL</span>
+        <h1>YOUR NEXT<br><em>FAVORITE</em><br>MOVIE</h1>
+        <p>ស្វែងរកភាពយន្ត និងរឿងភាគដែលអ្នកចូលចិត្ត នៅកន្លែងតែមួយ។</p>
+        <div class="hero-buttons">
+          <button class="primary-btn" id="heroExplore">▶ រកមើលរឿង</button>
+          <button class="outline-btn" id="heroInfo">ព័ត៌មានបន្ថែម</button>
+        </div>
+      </div>
+      <div class="hero-tag">VIP <span>COLLECTION</span></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading">
+        <div><span class="red-line"></span><h2 id="sectionTitle">រឿងពេញនិយម</h2></div>
+        <span class="muted" id="movieCount"></span>
+      </div>
+      <div class="chips" id="accessChips">
+        <button class="chip selected" data-access="all">រឿងទាំងអស់</button>
+        <button class="chip" data-access="free">រឿង FREE</button>
+        <button class="chip" data-access="vip">រឿង VIP</button>
+      </div>
+      <div class="chips" id="categoryChips">
+        <button class="chip selected" data-category="ទាំងអស់">ទាំងអស់</button>
+        <button class="chip" data-category="Action">Action</button>
+        <button class="chip" data-category="Romance">Romance</button>
+        <button class="chip" data-category="Drama">Drama</button>
+        <button class="chip" data-category="Comedy">Comedy</button>
+      </div>
+      <div class="movie-grid" id="movieGrid"></div>
+      <div class="empty hidden" id="emptyState">មិនទាន់មានរឿងនៅឡើយទេ។ សូមសាកល្បងស្វែងរកម្ដងទៀត។</div>
+    </section>
+
+
+    <section class="content-section plans-section hidden" id="plansView">
+      <div class="section-heading"><div><span class="red-line"></span><h2>ជ្រើសរើសគម្រោង VIP</h2></div></div>
+      <p class="plans-intro">ជ្រើសរើសគម្រោងដែលសមស្រប រួចបង់ប្រាក់តាម KHQR ឬ ABA Bank។ សិទ្ធិ VIP នឹងរង់ចាំការផ្ទៀងផ្ទាត់ពី Admin។</p>
+      <div class="plans-grid">
+        <article class="plan-card"><span class="plan-name">BASIC</span><strong>$1</strong><small>7 ថ្ងៃ</small><ul><li>ចូលប្រើមាតិកា VIP</li><li>សុពលភាព 7 ថ្ងៃ</li></ul><button class="primary-btn choose-plan" data-plan="BASIC" data-price="1" data-days="7">ជ្រើសរើស</button></article>
+        <article class="plan-card featured-plan"><span class="plan-ribbon">ពេញនិយម</span><span class="plan-name">STANDARD</span><strong>$3</strong><small>30 ថ្ងៃ</small><ul><li>ចូលប្រើមាតិកា VIP</li><li>សុពលភាព 30 ថ្ងៃ</li></ul><button class="primary-btn choose-plan" data-plan="STANDARD" data-price="3" data-days="30">ជ្រើសរើស</button></article>
+        <article class="plan-card"><span class="plan-name">PREMIUM</span><strong>$8</strong><small>90 ថ្ងៃ</small><ul><li>ចូលប្រើមាតិកា VIP</li><li>សុពលភាព 90 ថ្ងៃ</li></ul><button class="primary-btn choose-plan" data-plan="PREMIUM" data-price="8" data-days="90">ជ្រើសរើស</button></article>
+        <article class="plan-card"><span class="plan-name">VIP YEAR</span><strong>$20</strong><small>365 ថ្ងៃ</small><ul><li>ចូលប្រើមាតិកា VIP</li><li>សុពលភាព 365 ថ្ងៃ</li></ul><button class="primary-btn choose-plan" data-plan="VIP YEAR" data-price="20" data-days="365">ជ្រើសរើស</button></article>
+      </div>
+      <div class="orders-box"><h3>ប្រវត្តិការបញ្ជាទិញរបស់ខ្ញុំ</h3><div id="myOrders"><p class="muted">មិនទាន់មានការបញ្ជាទិញទេ។</p></div></div>
+      <p class="warning-note">តម្លៃទាំងនេះជាតម្លៃគំរូ អាចកែប្រែបាន។ កុំផ្ទេរប្រាក់ទៅ QR ឬគណនីណាមួយ រហូតដល់ Admin បង្ហោះព័ត៌មានទូទាត់ផ្លូវការដែលអ្នកអាចផ្ទៀងផ្ទាត់បាន។</p>
+    </section>
+
+    <section class="content-section feature-strip">
+      <div><span class="feature-icon">▶</span><h3>ងាយស្រួលមើល</h3><p>ចំណុចប្រទាក់ងាយប្រើលើទូរសព្ទ និងកុំព្យូទ័រ</p></div>
+      <div><span class="feature-icon">♥</span><h3>រក្សាទុករឿង</h3><p>បន្ថែមរឿងដែលអ្នកចូលចិត្តទៅក្នុងបញ្ជីផ្ទាល់ខ្លួន</p></div>
+      <div><span class="feature-icon">✦</span><h3>VIP Experience</h3><p>រចនាបថងងឹតបែប Premium សម្រាប់ MER RG VIP</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span>MER</span> RG <b>VIP</b></a><p>© 2026 MER RG VIP. All rights reserved.</p><small>វីដេអូគំរូប៉ុណ្ណោះ។ សូមប្រើតំណវីដេអូដែលអ្នកមានសិទ្ធិចែកចាយ។</small></footer>
+
+  <div class="modal hidden" id="playerModal">
+    <div class="modal-card player-card">
+      <button class="modal-close" data-close="playerModal">×</button>
+      <h2 id="playerTitle">Movie Player</h2>
+      <video id="videoPlayer" controls playsinline></video>
+      <p id="playerNote">ដាក់ URL វីដេអូ MP4 ដែលអ្នកមានសិទ្ធិប្រើនៅក្នុង Admin។</p>
+    </div>
+  </div>
+
+
+  <div class="modal hidden" id="paymentModal">
+    <div class="modal-card payment-card">
+      <button class="modal-close" data-close="paymentModal">×</button>
+      <span class="eyebrow">SECURE CHECKOUT</span><h2>បង់ប្រាក់តាម KHQR / ABA</h2>
+      <div class="selected-plan" id="selectedPlanInfo"></div>
+      <div id="paymentInstructions" class="payment-instructions">
+        <p>Admin មិនទាន់កំណត់ KHQR ឬព័ត៌មាន ABA ផ្លូវការនៅឡើយទេ។ សូមកុំផ្ទេរប្រាក់ មុនពេលឃើញព័ត៌មានផ្លូវការ។</p>
+      </div>
+      <div class="account-checkout" id="checkoutAccount"></div>
+      <form id="orderForm">
+        <label class="receipt-field" for="receiptUrl">តំណភ្ជាប់រូបបង្កាន់ដៃ (ជាជម្រើស)<input id="receiptUrl" name="receiptUrl" type="url" inputmode="url" autocomplete="off" maxlength="2048" placeholder="https://..."><small>អាចទុកចោលបាន។ បើបញ្ចូល សូមប្រើតំណភ្ជាប់ HTTPS/HTTP ដែល Admin អាចបើកមើលបាន។</small></label>
+        <button class="primary-btn full" type="submit">បង្កើតការស្នើសុំទិញ VIP</button>
+      </form>
+      <small class="warning-note">ការស្នើសុំត្រូវបានកត់ត្រាជា Pending ប៉ុណ្ណោះ។ កុំផ្ញើលេខសម្ងាត់, OTP, PIN ឬព័ត៌មានកាតធនាគារ។</small>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="loginModal">×</button>
+      <div class="auth-logo">MER RG <b>VIP</b></div>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="authLoginTab">ចូលគណនី</button><button type="button" class="auth-tab" id="authRegisterTab">បង្កើតគណនី</button></div>
+      <h2 id="authTitle">ចូលគណនី</h2>
+      <p class="muted auth-subtitle">សូមបញ្ចូលព័ត៌មានគណនីរបស់អ្នក</p>
+      <form id="authForm">
+        <label id="authNameLabel" class="hidden">ឈ្មោះគណនី<input type="text" id="authName" autocomplete="name" placeholder="ឈ្មោះគណនី"></label>
+        <label>អ៊ីមែល (Gmail)<input type="email" id="authEmail" required autocomplete="email" inputmode="email" placeholder="example@gmail.com"></label>
+        <label>ពាក្យសម្ងាត់<input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="យ៉ាងតិច 6 តួអក្សរ"></label>
+        <div class="auth-options"><label class="auth-check"><input type="checkbox" id="rememberAccount"> ចងចាំគណនី</label><button type="button" id="forgotPassword" class="auth-link">ភ្លេចពាក្យសម្ងាត់?</button></div>
+        <button class="auth-submit" type="submit" id="authSubmit">ចូលគណនី</button>
+      </form>
+      <div class="auth-divider"><span>ឬ</span></div>
+      <button class="google-auth" type="button" id="googleAuth"><span class="google-g">G</span> Continue with Google</button>
+      <p class="switch-auth" id="authSwitch">មិនទាន់មានគណនី? <button id="switchAuth">ចុះឈ្មោះ</button></p>
+      <small class="warning-note">គណនីត្រូវបានគ្រប់គ្រងដោយ Supabase Email Authentication។ សូមផ្ទៀងផ្ទាត់អ៊ីមែល ប្រសិនបើប្រព័ន្ធស្នើសុំ។ កុំចែករំលែកពាក្យសម្ងាត់ ឬលេខកូដផ្ទៀងផ្ទាត់។</small>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="detailModal">
+    <div class="modal-card detail-card">
+      <button class="modal-close" data-close="detailModal">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="adminPasswordModal" role="dialog" aria-modal="true" aria-labelledby="adminPasswordTitle">
+    <form class="modal-card" id="adminPasswordForm">
+      <button class="modal-close" type="button" id="adminPasswordClose" aria-label="Close">×</button>
+      <span class="eyebrow">SECURE ADMIN ACCESS</span>
+      <h2 id="adminPasswordTitle">ចូលគណនី Admin</h2>
+      <p class="muted">ប្រើអ៊ីមែល និង Password របស់ Supabase Admin។</p>
+      <label>អ៊ីមែល<input id="adminEmailInput" type="email" autocomplete="username" required placeholder="Admin email"></label>
+      <label>Password<input id="adminPasswordInput" type="password" autocomplete="current-password" required placeholder="Admin password"></label>
+      <p id="adminPasswordError" class="warning-note hidden" role="alert"></p>
+      <button class="primary-btn" type="submit">ចូល Admin</button>
+    </form>
+  </div>
+
+  <section class="admin-view hidden" id="adminView">
+    <div class="admin-header"><div><span class="eyebrow">CONTROL CENTER</span><h1>Admin Dashboard</h1></div><div class="admin-header-actions"><button class="outline-btn" id="adminLogout" type="button">ចាកចេញពី Admin</button><button class="outline-btn" id="backHome" type="button">ត្រឡប់ទៅទំព័រដើម</button></div></div>
+    <div class="admin-stats"><div><span id="statMovies">0</span><small>រឿងសរុប</small></div><div><span id="statSaved">0</span><small>រឿងបានរក្សាទុក</small></div></div>
+    <form class="admin-form" id="movieForm">
+      <h2>បន្ថែមរឿងថ្មី</h2>
+      <label>ឈ្មោះរឿង<input id="newTitle" required placeholder="ឈ្មោះរឿង"></label>
+      <label>ប្រភេទ<select id="newType"><option value="movie">ភាពយន្ត</option><option value="series">រឿងភាគ</option></select></label>
+      <label>សិទ្ធិមើលរឿង<select id="newAccess"><option value="free">FREE - មើលឥតគិតថ្លៃ</option><option value="vip">VIP - ត្រូវទិញគម្រោង</option></select></label>
+      <label>ប្រភេទរង<input id="newGenre" placeholder="Action, Drama..."></label>
+      <label>URL រូបភាព Poster<input id="newPoster" type="url" placeholder="https://..."></label>
+      <label>Upload វីដេអូ MP4 ពីទូរសព្ទ<input id="newVideoFile" type="file" accept="video/mp4,.mp4"></label><small class="muted" id="videoUploadStatus">ជ្រើសរើសឯកសារ MP4។ អ្នកក៏អាចប្រើ URL MP4 ខាងក្រោមបានដែរ។</small><label>ឬ URL វីដេអូ MP4<input id="newVideo" type="url" placeholder="https://...mp4"></label>
+      <label>ការពិពណ៌នា<textarea id="newDescription" rows="3" placeholder="ព័ត៌មានអំពីរឿង"></textarea></label>
+      <button class="primary-btn" type="submit">＋ បន្ថែមរឿង</button>
+    </form>
+
+    <div class="admin-form movie-manager">
+      <h2>គ្រប់គ្រងរឿងដែលបានបង្ហោះ</h2>
+      <p class="muted">រឿងត្រូវបានរក្សាទុកក្នុង Supabase និងអាចបង្ហាញលើឧបករណ៍ផ្សេងៗ។</p>
+      <div id="adminMovieList"><p class="muted">មិនទាន់មានរឿងទេ។</p></div>
+    </div>
+
+    <form class="admin-form payment-settings" id="paymentSettingsForm">
+      <h2>កំណត់ព័ត៌មានទូទាត់ផ្លូវការ</h2>
+      <label>URL រូបភាព KHQR ផ្លូវការ<input id="khqrImageUrl" type="text" placeholder="assets-aba-khqr.png ឬ URL រូបភាព"></label>
+      <label>ឈ្មោះគណនី ABA<input id="abaAccountName" placeholder="ឈ្មោះម្ចាស់គណនី"></label>
+      <label>ព័ត៌មាន ABA ដែលត្រូវបង្ហាញ<input id="abaAccountInfo" placeholder="លេខគណនី ឬព័ត៌មានទទួលប្រាក់"></label>
+      <button class="primary-btn" type="submit">រក្សាទុកព័ត៌មានទូទាត់</button>
+      <p class="warning-note">ប្រើតែ QR និងគណនីទទួលប្រាក់ផ្លូវការរបស់អ្នកប៉ុណ្ណោះ។ កុំបញ្ចូលព័ត៌មានសម្ងាត់ធនាគារ។</p>
+    </form>
+    <div class="admin-form orders-admin"><h2>ការស្នើសុំទិញ VIP</h2><p class="muted">ពិនិត្យប្រតិបត្តិការក្នុងគណនីធនាគាររបស់អ្នកជាមុនសិន មុនចុចអនុម័ត។</p><div id="adminOrders"><p class="muted">មិនទាន់មានការស្នើសុំទេ។</p></div></div>
+
+    <p class="warning-note">ការចូល Admin និងការអនុម័ត VIP ត្រូវបានផ្ទៀងផ្ទាត់តាម Supabase។ ការកំណត់ KHQR/ABA នៅតែរក្សាទុកក្នុង Browser នេះ។</p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="supabase-bridge.js"></script>
+</body>
+</html>
